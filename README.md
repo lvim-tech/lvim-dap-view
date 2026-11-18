@@ -47,7 +47,7 @@ The dock opens automatically on a session (`auto_open`) and closes when the last
 |-------------|---------|------|
 | Watches     | watch expressions → value trees | `a` add, `e` edit, `d` delete, `<CR>` expand |
 | Scopes      | current frame's scopes → variables (lazy) | `<CR>` expand, `s` set value, `y` copy |
-| Stack       | threads → frames (current marked `➤`) | `<CR>` focus + jump to frame |
+| Stack       | threads → frames (current marked `󰅂`) | `<CR>` focus + jump to frame |
 | Breakpoints | grouped by file → lines (kind icon) | `<CR>` jump, `d` delete |
 | Exceptions  | adapter filters as toggles | `<CR>` toggle |
 | REPL        | evaluate scrollback | `i` prompt |
@@ -102,7 +102,7 @@ require("lvim-dap-view").setup({
         variable = "",
         thread = "",
         frame = "",
-        frame_focused = "➤",
+        frame_focused = "󰅂",
         breakpoint = "",
         breakpoint_condition = "",
         logpoint = "",

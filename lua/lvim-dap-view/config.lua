@@ -46,7 +46,7 @@ return {
         variable = "",
         thread = "",
         frame = "",
-        frame_focused = "➤",
+        frame_focused = "󰅂",
         breakpoint = "\u{f111}", -- kept in step with lvim-dap's gutter signs (they were EMPTY)
         breakpoint_condition = "\u{f192}",
         logpoint = "",

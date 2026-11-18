@@ -66,7 +66,7 @@ Scopes ~
     expand). <CR> expand, `s` set value, `y` copy.
 
 Stack ~
-    Threads → frames; the current frame is marked with ➤. <CR> focuses the
+    Threads → frames; the current frame is marked with 󰅂. <CR> focuses the
     frame and jumps the editor to it.
 
 Breakpoints ~
