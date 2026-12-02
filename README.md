@@ -17,7 +17,9 @@ run control through the engine's public API (a controls band of clickable, hotke
 
 ## Installation
 
-With the lvim-tech **lvim-installer**, or Neovim's native `vim.pack`:
+With the lvim-tech **lvim-installer**, or Neovim's native `vim.pack`.
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
 
 ```lua
 vim.pack.add({

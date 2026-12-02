@@ -39,6 +39,12 @@ function M.check()
         health.error("lvim-ui (with tabs + tree) not found — the dock cannot render")
     end
 
+    if pcall(require, "lvim-utils.utils") then
+        health.ok("lvim-utils found")
+    else
+        health.error("lvim-utils not found — it is required (install lvim-utils)")
+    end
+
     local unknown = {}
     for _, s in ipairs(config.sections or {}) do
         if not KNOWN[s] then
