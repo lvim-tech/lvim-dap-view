@@ -76,7 +76,7 @@ to open the dock focused on that tab.
 `require("lvim-dap-view").continue_or_reopen()` — what a **continue** key should call. Closing the
 dock does not end the session, so a plain "continue" afterwards resumes a run you cannot see; this
 brings the dock back instead, and only continues when the dock is already open (or no session
-exists). Returns `"reopened"`, `"continued"` or `"unavailable"`.
+exists). Returns `"reopened"` or `"continued"`.
 
 ```lua
 vim.keymap.set("n", "<A-2>", function()

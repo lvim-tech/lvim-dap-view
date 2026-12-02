@@ -22,12 +22,11 @@ local config = require("lvim-dap-view.config")
 local state = require("lvim-dap-view.state")
 local panels = require("lvim-dap-view.panels")
 
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
+local utils = require("lvim-utils.utils")
 -- The shared dock-stack manager. Registering the panel as a CONSUMER (dock.open) is what puts it in the
 -- `<Leader>m` / `:LvimDock menu`, lets the global `<C-j>` (dock.descend) reach it, and makes it cycle +
--- share the one-visible-per-layout invariant with the terminal / tasks / pickers. Guarded — without it
--- the panel opens standalone (geometry stays central).
-local ok_dock, dock = pcall(require, "lvim-utils.dock")
+-- share the one-visible-per-layout invariant with the terminal / tasks / pickers.
+local dock = require("lvim-utils.dock")
 
 local M = {}
 
@@ -704,7 +703,7 @@ local function open_frame(section)
         callback = function()
             state.open = false
             state.handle = nil
-            if ok_dock and state.dock_key and not state.parking then
+            if state.dock_key and not state.parking then
                 local ok, kept = pcall(dock.closed, state.dock_key)
                 if not (ok and kept) then
                     state.dock_key = nil
@@ -777,8 +776,7 @@ local function consumer(section)
 end
 
 --- Open the dock. Idempotent — focuses the existing dock if already open. Routes through
---- lvim-utils.dock so the panel is a first-class member of the shared stack (menu / cycle / descend);
---- without the dock it opens standalone (geometry is still central).
+--- lvim-utils.dock so the panel is a first-class member of the shared stack (menu / cycle / descend).
 ---@param section string?
 ---@return nil
 function M.open(section)
@@ -795,10 +793,6 @@ function M.open(section)
         end
         return
     end
-    if not ok_dock then
-        open_frame(section) -- no dock manager: standalone, geometry still central
-        return
-    end
     -- Through the dock: opening in a layout that already holds a terminal / tasks / picker PARKS that
     -- occupant rather than overlapping it, and our `show` builds the frame at the dock's resolved slot.
     state.dock_key = dock.open(consumer(section))
@@ -806,7 +800,7 @@ end
 
 --- Close the dock (full teardown + remove from the stack). A no-op when not open.
 function M.close()
-    if ok_dock and state.dock_key then
+    if state.dock_key then
         local key = state.dock_key
         state.dock_key = nil
         pcall(dock.close, key)
@@ -836,15 +830,9 @@ end
 ---
 --- Lives here rather than in a host's keymap because it is a statement about THIS dock's
 --- relationship to the session, and every consumer that binds a continue key needs the same one.
---- lvim-dap is a soft dependency: without it there is no session to speak of, and the call is a
---- no-op that reports itself.
----@return "reopened"|"continued"|"unavailable"  what the press actually did
+---@return "reopened"|"continued"  what the press actually did
 function M.continue_or_reopen()
-    local ok_dap, dap_mod = pcall(require, "lvim-dap")
-    if not ok_dap then
-        vim.notify("lvim-dap-view: lvim-dap is not available", vim.log.levels.WARN)
-        return "unavailable"
-    end
+    local dap_mod = dap()
     if dap_mod.session() and not M.is_open() then
         M.open()
         return "reopened"
@@ -1099,15 +1087,7 @@ end
 --- Configure the view, wire it to the engine bus, and create the :LvimDapView command.
 ---@param opts LvimDapViewConfig?
 function M.setup(opts)
-    if ok_utils and utils.merge then
-        utils.merge(config, opts or {})
-    else
-        -- No lvim-utils: deep-merge into the live config IN PLACE, so nested overrides (e.g. a single icon)
-        -- do not clobber the whole sub-table the way a shallow per-key copy would.
-        for k, v in pairs(vim.tbl_deep_extend("force", vim.deepcopy(config), opts or {})) do
-            config[k] = v
-        end
-    end
+    utils.merge(config, opts or {})
     wire_engine()
     setup_command()
 end

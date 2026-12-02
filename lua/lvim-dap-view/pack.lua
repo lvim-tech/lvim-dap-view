@@ -5,9 +5,8 @@
 return {
     requires = {
         "lvim-tech/lvim-dap",
-    },
-    optional = {
         "lvim-tech/lvim-ui",
         "lvim-tech/lvim-utils",
     },
+    optional = {},
 }
